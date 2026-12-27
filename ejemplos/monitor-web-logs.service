@@ -1,0 +1,16 @@
+[Unit]
+Description=Monitor de registros web
+
+[Service]
+Type=simple
+WorkingDirectory=%h/monitor-web-logs
+ExecStart=/usr/bin/python3 -B monitor.py /var/log/nginx/access.log --nombre Web --alertas alertas.jsonl
+Restart=on-failure
+RestartSec=15
+Nice=10
+CPUQuota=5%
+MemoryMax=128M
+UMask=0077
+
+[Install]
+WantedBy=default.target
